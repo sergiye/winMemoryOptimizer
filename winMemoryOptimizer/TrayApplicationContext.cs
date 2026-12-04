@@ -40,6 +40,7 @@ namespace winMemoryOptimizer {
     private byte optimizationProgressPercentage;
 
     public TrayApplicationContext() {
+      computer = new ComputerService();
       imageIcon = Icon.ExtractAssociatedIcon(Updater.CurrentFileLocation);
       notifyIcon = new NotifyIconAdv() {
         ContextMenuStrip = new ContextMenuStrip(),
@@ -100,7 +101,6 @@ namespace winMemoryOptimizer {
       );
 
       startupManager = new StartupManager();
-      computer = new ComputerService();
       computer.OnOptimizeProgressUpdate += OnOptimizeProgressUpdate;
 
       AddMenuItems();
